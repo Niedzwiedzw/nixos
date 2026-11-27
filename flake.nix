@@ -114,7 +114,7 @@
           yaziPluginsSource = inputs.yazi-plugins;
         };
         modules = [
-          ./home-manager.nix
+          (import ./home-manager.nix "niedzwiedz")
           ./home-manager/display-setups/pc-gpu.nix
           catppuccin.homeModules.catppuccin
           # NIX INDEX
@@ -134,7 +134,7 @@
           yaziPluginsSource = inputs.yazi-plugins;
         };
         modules = [
-          ./home-manager.nix
+          (import ./home-manager.nix "niedzwiedz")
           catppuccin.homeManagerModules.catppuccin
           # NIX INDEX
           nix-index-database.homeModules.nix-index
@@ -153,7 +153,27 @@
           yaziPluginsSource = inputs.yazi-plugins;
         };
         modules = [
-          ./home-manager.nix
+          (import ./home-manager.nix "niedzwiedz")
+          ./home-manager/display-setups/docking-station.nix
+          catppuccin.homeManagerModules.catppuccin
+          # NIX INDEX
+          nix-index-database.homeModules.nix-index
+          # optional to also wrap and install comma
+          { programs.nix-index-database.comma.enable = true; }
+          niri.homeModules.niri
+        ];
+      };
+      homeConfigurations.thinkpad-clanker = home-manager.lib.homeManagerConfiguration {
+        pkgs = pkgsWithNiri;
+        extraSpecialArgs = {
+          helix-flake = helix;
+          nil-lsp = nil-lsp;
+          startupPrograms = startupPrograms;
+          niri = niri;
+          yaziPluginsSource = inputs.yazi-plugins;
+        };
+        modules = [
+          (import ./home-manager.nix "clanker")
           ./home-manager/display-setups/docking-station.nix
           catppuccin.homeManagerModules.catppuccin
           # NIX INDEX

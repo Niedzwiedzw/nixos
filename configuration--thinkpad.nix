@@ -56,6 +56,11 @@
   services.atd.enable = true;
 
   virtualisation = {
+    podman = {
+      enable = true;
+      dockerCompat = true;
+      defaultNetwork.settings.dns_enabled = true;
+    };
     # virtualbox
     # virtualbox = {
     #   host.enable = true;
@@ -63,16 +68,16 @@
     #   guest.enable = true;
     #   guest.dragAndDrop = true;
     # };
-    containers.enable = true;
-    docker = {
-      enable = true;
-      enableOnBoot = true;
-      package = pkgs.docker_29;
-      # rootless = {
-      #   enable = true;
-      #   setSocketVariable = true;
-      # };
-    };
+    # containers.enable = true;
+    # docker = {
+    #   enable = true;
+    #   enableOnBoot = true;
+    #   package = pkgs.docker_29;
+    #   # rootless = {
+    #   #   enable = true;
+    #   #   setSocketVariable = true;
+    #   # };
+    # };
   };
 
   services.greetd = {
@@ -146,21 +151,38 @@
   # services.xserver.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.niedzwiedz = {
-    isNormalUser = true;
-    description = "niedzwiedz";
-    extraGroups = [
-      "docker"
-      "podman"
-      "networkmanager"
-      "wheel"
-      "audio"
-      "video"
-      "dialout"
-    ];
-    packages = with pkgs; [
-      home-manager
-    ];
+  users.users = {
+    clanker = {
+      isNormalUser = true;
+      description = "exein clanker";
+      extraGroups = [
+        "podman"
+        "networkmanager"
+        "wheel"
+        "audio"
+        "video"
+        "dialout"
+      ];
+      packages = with pkgs; [
+        home-manager
+      ];
+    };
+    niedzwiedz = {
+      isNormalUser = true;
+      description = "niedzwiedz";
+      extraGroups = [
+        "docker"
+        "podman"
+        "networkmanager"
+        "wheel"
+        "audio"
+        "video"
+        "dialout"
+      ];
+      packages = with pkgs; [
+        home-manager
+      ];
+    };
   };
 
   services.gvfs.enable = true;
@@ -263,7 +285,8 @@
     # crypto
     cryptsetup
     # docker
-    docker-compose
+    # docker-compose
+    podman-compose
     docker-buildx
     pipewire.jack
     # vnc
@@ -276,7 +299,10 @@
     ports = [ 22 ];
     settings = {
       PasswordAuthentication = false;
-      AllowUsers = [ "niedzwiedz" ]; # Allows all users by default. Can be [ "user1" "user2" ]
+      AllowUsers = [
+        "niedzwiedz"
+        "clanker"
+      ]; # Allows all users by default. Can be [ "user1" "user2" ]
       UseDns = false;
       X11Forwarding = false;
       PermitRootLogin = "prohibit-password"; # "yes", "without-password", "prohibit-password", "forced-commands-only", "no"

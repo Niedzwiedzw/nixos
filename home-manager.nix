@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+username: { pkgs, ... }: {
   nixpkgs = {
     config = {
       allowUnfree = true;
@@ -39,8 +39,8 @@
       "$HOME/.cargo/bin"
       "$HOME/nixos/scripts"
     ];
-    username = "niedzwiedz";
-    homeDirectory = "/home/niedzwiedz";
+    username = username;
+    homeDirectory = "/home/${username}";
     packages = with pkgs; [
       # sysadmin stuff
       usbutils
